@@ -80,7 +80,7 @@ section[id]{padding-top:80px!important;padding-bottom:80px!important}
 <p style="margin: 0; font-size: 19px; line-height: 1.45; font-weight: 500; opacity: 0.9">Empowering Safety, Igniting Innovation – Reliable Power, Smarter Protection.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.5; opacity: 0.75">신뢰할 수 있는 전원, 더 똑똑한 보호. 22년 이상의 경험으로 선정부터 양산 공급까지 함께합니다.</p>
 <a class="dc-card" id="heroLink" href="https://www.deltapsu.com" target="_blank" rel="noopener" aria-label="Delta 공식 사이트 (새 창)" style="margin-top: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 192px; border-radius: 18px; color: inherit; text-decoration: none">
-<div id="heroBadge" style="position: relative; overflow: hidden; width: 192px; height: 128px; border-radius: 30px; background: #00a0e3; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 2px 1px rgba(255,255,255,.45), inset 0 14px 22px rgba(255,255,255,.16), inset 0 -10px 18px rgba(0,0,0,.22), inset 0 -2px 1px rgba(0,0,0,.18), 0 2px 4px rgba(0,0,0,.10), 0 14px 30px rgba(0,0,0,.20); transition: background .5s"><img id="heroBadgeImg" src="assets/delta_white.png" alt="Delta 로고" style="max-width: 136px; max-height: 84px; width: auto; height: auto; display: block"></div>
+<div id="heroBadge" style="width: 192px; height: 128px; border-radius: 18px; background: #00a0e3; display: flex; align-items: center; justify-content: center"><img id="heroBadgeImg" src="assets/delta_white.png" alt="Delta 로고" style="max-width: 136px; max-height: 84px; width: auto; height: auto; display: block"></div>
 <div style="width: 192px; text-align: center; font-size: 17px; font-weight: 600" id="heroName">Delta ↗</div>
 </a>
 <div style="margin-top: 12px; display: flex; gap: 14px; flex-wrap: wrap">
@@ -203,11 +203,9 @@ data.forEach(function(d){var i=new Image();i.src=d.img;});
 var a=0,timer,$=function(id){return document.getElementById(id)};
 var tabs=$('heroTabs'),btns=[];
 var base='min-height:44px;padding:10px 18px;border-radius:980px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;';
-function shade(h,p){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,t=p<0?0:255,a=Math.abs(p);r=Math.round((t-r)*a+r);g=Math.round((t-g)*a+g);b=Math.round((t-b)*a+b);return 'rgb('+r+','+g+','+b+')'}
-function grad(h){return 'radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.28), rgba(255,255,255,0) 60%), linear-gradient(150deg, '+shade(h,.28)+' 0%, '+h+' 48%, '+shade(h,-.38)+' 100%)'}
 data.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.innerHTML='<span style="width:10px;height:10px;border-radius:3px;background:'+d.badgeBg+'"></span>'+d.name;b.onclick=function(){clearInterval(timer);show(i)};tabs.appendChild(b);btns.push(b)});
 function show(i){a=i;var c=data[i],fg=c.dark?'#ffffff':'#1d1d1f';var t=$('top');t.style.background=c.bg;t.style.color=fg;
-$('heroLink').href=c.url;$('heroLink').setAttribute('aria-label',c.name+' 공식 사이트 (새 창)');$('heroBadge').style.background=grad(c.badgeBg);
+$('heroLink').href=c.url;$('heroLink').setAttribute('aria-label',c.name+' 공식 사이트 (새 창)');$('heroBadge').style.background=c.badgeBg;
 $('heroBadgeImg').src=c.badge;$('heroBadgeImg').alt=c.name+' 로고';$('heroName').textContent=c.name+' ↗';$('heroImg').src=c.img;$('heroImg').alt=c.name+' 제품 이미지';
 var g=$('heroGhost');g.style.color=c.dark?'#ffffff':'#0066cc';g.style.borderColor=c.dark?'#ffffff':'#0071e3';
 btns.forEach(function(b,k){b.style.cssText=base+(k===i?(c.dark?'background:#fff;color:#1d1d1f;border:1px solid #fff':'background:#1d1d1f;color:#fff;border:1px solid #1d1d1f'):(c.dark?'background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)':'background:rgba(255,255,255,.7);color:#1d1d1f;border:1px solid #c7c7cc'))})}
