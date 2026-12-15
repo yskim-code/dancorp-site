@@ -46,6 +46,9 @@ section{padding-left:16px!important;padding-right:16px!important}
 section[id]{padding-top:80px!important;padding-bottom:80px!important}
 #top>div:first-child>div:first-child{padding-left:0!important}
 }
+#toTop{position:fixed;right:24px;bottom:24px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(29,29,31,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+#toTop.show{opacity:1;visibility:visible;transform:none}#toTop:hover{background:#1d1d1f}
+@media (max-width:760px){#toTop{right:16px;bottom:16px;width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -204,5 +207,7 @@ btns.forEach(function(b,k){b.style.cssText=base+(k===i?(c.dark?'background:#fff;
 show(0);timer=setInterval(function(){show((a+1)%data.length)},6000);
 })();
 </script>
+<button id="toTop" type="button" aria-label="맨 위로" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>(function(){var b=document.getElementById('toTop');function f(){b.classList.toggle('show',window.scrollY>600)}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>
